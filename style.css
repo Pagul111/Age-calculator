@@ -1,0 +1,77 @@
+/* Resetting default margins and setting a fun background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+/* The main container (The "Card") */
+.container {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 90%; /* Mobile friendly width */
+    max-width: 400px; /* Prevents it from getting too wide on desktop */
+    text-align: center;
+}
+
+h1 {
+    color: #4b6cb7;
+    margin-bottom: 1.5rem;
+}
+
+/* Styling the input field */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box; /* Ensures padding doesn't break width */
+    font-size: 1rem;
+}
+
+/* Vibrant Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #ff6b81;
+}
+
+/* Result text area */
+#result {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #2f3542;
+    word-wrap: break-word; /* Important for long numbers (seconds) */
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem;
+        width: 85%;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}

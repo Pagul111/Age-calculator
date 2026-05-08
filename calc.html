@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Project: Age Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background: blueviolet;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+        h2 { color: #333; }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background-color: #0056b3; }
+        .result {
+            margin-top: 20px;
+            text-align: left;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .result p { margin: 5px 0; font-size: 0.9rem; }
+        .value { font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Age Calculator</h2>
+    <p>Select your Birthday:</p>
+    <input type="date" id="dob">
+    <br>
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result" id="resultArea">
+        <p>Days lived: <span id="days" class="value"></span></p>
+        <p>Seconds lived: <span id="seconds" class="value"></span></p>
+    </div>
+</div>
+
+<script>
+    function calculateAge() {
+        const dobValue = document.getElementById('dob').value;
+        if (!dobValue) {
+            alert("Please select a date!");
+            return;
+        }
+
+        const dob = new Date(dobValue);
+        const now = new Date();
+
+        // Calculate difference in milliseconds
+        const diffInMs = now - dob;
+
+        if (diffInMs < 0) {
+            alert("Unless you're a time traveler, please pick a date in the past!");
+            return;
+        }
+
+        // Conversions
+        const msInSecond = 1000;
+        const msInDay = 1000 * 60 * 60 * 24;
+
+        const totalDays = Math.floor(diffInMs / msInDay);
+        const totalSeconds = Math.floor(diffInMs / msInSecond);
+
+        // Display results
+        document.getElementById('days').innerText = totalDays.toLocaleString();
+        document.getElementById('seconds').innerText = totalSeconds.toLocaleString();
+        document.getElementById('resultArea').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
